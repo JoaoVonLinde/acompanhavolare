@@ -1,6 +1,11 @@
 "use client";
 
-import { createContext, useContext, useSyncExternalStore } from "react";
+import {
+  createContext,
+  useContext,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 import { usePatients } from "@/features/patients/hooks/use-patients";
 import { demoGuardianId } from "@/mocks/auth";
 import { guardians } from "@/mocks/guardians";
@@ -53,6 +58,10 @@ export function GuardianProvider({ children }: { children: React.ReactNode }) {
   const selected = useSyncExternalStore(subscribe, readSelection, () => null);
   const linked = linkedPatients(patients, guardian.id);
   const patient = linked.find(({ id }) => id === selected) ?? linked[0];
+  const content = useMemo(
+    () => getGuardianContent(guardian.id, patient),
+    [patient],
+  );
 
   function selectPatient(id: string) {
     if (linked.some((patient) => patient.id === id)) storeSelection(id);
@@ -65,7 +74,7 @@ export function GuardianProvider({ children }: { children: React.ReactNode }) {
         patients: linked,
         patient,
         selectPatient,
-        content: getGuardianContent(guardian.id, patient),
+        content,
       }}
     >
       {children}

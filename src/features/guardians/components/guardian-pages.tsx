@@ -1,16 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import {
-  ArrowUpRight,
-  ClipboardList,
-  FileText,
-  Film,
-  Images,
-  Stethoscope,
-  UserRound,
-} from "lucide-react";
+import { ClipboardList, FileText, Stethoscope, UserRound } from "lucide-react";
 import { VolareBrand } from "@/components/shared/volare-brand";
 import { professionals } from "@/mocks/professionals";
 import { useGuardian } from "../hooks/use-guardian";
@@ -18,41 +8,17 @@ import { guardianPath, longDate } from "../lib/guardian-content";
 import {
   ActionLink,
   EmptyNotice,
-  EvolutionLabel,
   PageHeading,
   SectionHeading,
 } from "./guardian-ui";
-import { PhotoGallery, VideoGallery } from "./media-sections";
 import { PatientSelector } from "./patient-selector";
 import { PatientSummary } from "./patient-summary";
 import { ReportList } from "./recent-reports";
-import { SessionTimeline } from "./session-sections";
 
 const sessionsPath = `${guardianPath}/sessoes`;
 const reportsPath = `${guardianPath}/relatorios`;
-const galleryPath = `${guardianPath}/galeria`;
 const sheetClass =
   "max-w-3xl rounded-[1.4rem] border border-sand bg-surface p-5 sm:p-9";
-
-export function GuardianSessions() {
-  const { patient, content } = useGuardian();
-  return (
-    <>
-      <PageHeading
-        title="Sessões"
-        description={
-          patient
-            ? `Histórico de atendimentos de ${patient.fullName}.`
-            : "Histórico de atendimentos disponibilizados pela equipe."
-        }
-      />
-      <div className="mb-5">
-        <PatientSelector />
-      </div>
-      <SessionTimeline sessions={content.sessions} />
-    </>
-  );
-}
 
 function MissingRecord({
   title,
@@ -71,60 +37,6 @@ function MissingRecord({
         title="Este registro está indisponível."
         description="Confira os registros compartilhados para o paciente selecionado."
       />
-    </>
-  );
-}
-
-export function GuardianSessionDetail({ id }: { id: string }) {
-  const { patient, content } = useGuardian();
-  const session = content.sessions.find((record) => record.id === id);
-  const back = { href: sessionsPath, label: "Voltar às sessões" };
-  if (!session)
-    return (
-      <MissingRecord
-        title="Sessão terapêutica"
-        back={back}
-        icon={ClipboardList}
-      />
-    );
-  const photos = content.photos.filter((photo) => photo.sessionId === id);
-  const videos = content.videos.filter((video) => video.sessionId === id);
-  return (
-    <>
-      <PageHeading
-        title={session.title}
-        description={`${patient?.fullName} · ${longDate(session.date)}`}
-        back={back}
-      />
-      <article className={sheetClass}>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm font-bold text-navy">
-            {professionals[session.professionalId]?.name} · Fisioterapeuta
-          </p>
-          <EvolutionLabel evolution={session.evolution} />
-        </div>
-        <h2 className="mt-5 font-heading text-xl font-medium text-navy">
-          Observação profissional
-        </h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          {session.observation}
-        </p>
-        <p className="mt-5 border-t pt-3 text-xs font-semibold text-sage-deep">
-          Registro fictício para demonstração
-        </p>
-      </article>
-      {photos.length > 0 && (
-        <section className="mt-9" aria-labelledby="fotos-sessao">
-          <SectionHeading id="fotos-sessao" title="Fotografias da sessão" />
-          <PhotoGallery key={id} photos={photos} />
-        </section>
-      )}
-      {videos.length > 0 && (
-        <section className="mt-9" aria-labelledby="videos-sessao">
-          <SectionHeading id="videos-sessao" title="Vídeos da sessão" />
-          <VideoGallery videos={videos} />
-        </section>
-      )}
     </>
   );
 }
@@ -220,90 +132,6 @@ export function GuardianReportDetail({ id }: { id: string }) {
           )}
         </div>
       </article>
-    </>
-  );
-}
-
-export function GuardianGallery({ kind }: { kind?: "photos" | "videos" }) {
-  const { patient, content } = useGuardian();
-  if (kind) {
-    const isPhotos = kind === "photos";
-    return (
-      <>
-        <PageHeading
-          title={isPhotos ? "Fotografias" : "Vídeos"}
-          back={{ href: galleryPath, label: "Voltar à galeria" }}
-          description={
-            patient
-              ? `Registros de ${patient.fullName} disponibilizados pela clínica.`
-              : "Registros disponibilizados pela clínica."
-          }
-        />
-        <div className="mb-5">
-          <PatientSelector />
-        </div>
-        {isPhotos ? (
-          <PhotoGallery key={patient?.id} photos={content.photos} />
-        ) : (
-          <VideoGallery videos={content.videos} />
-        )}
-      </>
-    );
-  }
-  const collections = [
-    {
-      title: "Fotografias",
-      href: `${galleryPath}/fotos`,
-      image: content.photos[0]?.src,
-      Icon: Images,
-    },
-    {
-      title: "Vídeos",
-      href: `${galleryPath}/videos`,
-      image: content.videos[0]?.poster,
-      Icon: Film,
-    },
-  ];
-  return (
-    <>
-      <PageHeading
-        title="Galeria"
-        description="Fotografias e vídeos que a equipe compartilhou com a família."
-      />
-      <div className="mb-5">
-        <PatientSelector />
-      </div>
-      <div className="grid max-w-4xl gap-5 sm:grid-cols-2">
-        {collections.map(({ title, href, image, Icon }) => (
-          <Link
-            href={href}
-            key={href}
-            className="group overflow-hidden rounded-[1.4rem] border border-sand bg-surface"
-          >
-            <div className="relative grid aspect-[2] place-items-center overflow-hidden bg-sage-soft">
-              {image ? (
-                <Image
-                  src={image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 640px) 440px, 100vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
-                />
-              ) : (
-                <Icon aria-hidden className="size-8 text-sage-deep" />
-              )}
-            </div>
-            <div className="flex items-center justify-between gap-3 p-4 font-heading text-xl font-medium text-navy sm:p-5 sm:text-2xl">
-              {title}
-              <ArrowUpRight
-                aria-hidden
-                className="size-5 text-sage-deep"
-                strokeWidth={1.75}
-              />
-            </div>
-          </Link>
-        ))}
-      </div>
     </>
   );
 }

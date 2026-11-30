@@ -1,49 +1,34 @@
-import type { TherapySession, TherapyVideo } from "@/types/guardian";
-import { sessionRecords } from "./sessions";
+import type { TherapyVideo } from "@/types/guardian";
+import { photoAsset } from "./therapy-assets";
+import { mediaRecord, therapyMediaDemo } from "./therapy-media-demo";
 
-function preview(
-  session: TherapySession,
-  title: string,
-  description: string,
-  posterNumber: number,
-): TherapyVideo {
-  return {
-    id: `video-${session.id}`,
-    sessionId: session.id,
-    patientId: session.patientId,
-    professionalId: session.professionalId,
-    createdAt: session.createdAt,
-    publicationStatus: session.publicationStatus,
-    guardianVisible: session.guardianVisible,
-    poster: `/images/therapy/terapia-${posterNumber}.webp`,
-    title,
-    description,
-  };
-}
-
-export const videos = [
-  preview(
-    sessionRecords.helena27,
-    "Exercícios de equilíbrio",
-    "Prática em uma base de equilíbrio com apoio da fisioterapeuta.",
-    1,
-  ),
-  preview(
-    sessionRecords.helena24,
-    "Desenvolvimento da mobilidade",
-    "Deslocamentos curtos em um percurso com obstáculos baixos.",
-    3,
-  ),
-  preview(
-    sessionRecords.laura26,
-    "Atividades de coordenação",
-    "Exploração de materiais e movimentos de alcance durante a sessão.",
-    7,
-  ),
-  preview(
-    sessionRecords.helena30,
-    "Participação nas atividades terapêuticas",
-    "Registro em preparação pela equipe.",
-    6,
-  ),
+const clips = [
+  { file: "equilibrio", asset: 0, durationSeconds: 6, width: 640, height: 360 },
+  { file: "materiais", asset: 4, durationSeconds: 7, width: 360, height: 640 },
+  {
+    file: "coordenacao",
+    asset: 2,
+    durationSeconds: 5,
+    width: 640,
+    height: 360,
+  },
 ];
+
+export const videos = therapyMediaDemo.flatMap(([session, , count, start]) =>
+  Array.from({ length: count }, (_, index): TherapyVideo => {
+    const clip = clips[(start + index) % clips.length];
+    const asset = photoAsset(clip.asset);
+    return {
+      ...mediaRecord(session, index * 4 + 1),
+      id: `video-${session.id}-${index + 1}`,
+      type: "video",
+      title: asset.title,
+      description: `Clipe demonstrativo animado a partir de uma fotografia fictícia. ${asset.description}`,
+      poster: asset.src,
+      width: clip.width,
+      height: clip.height,
+      src: index % 7 === 6 ? undefined : `/videos/therapy/${clip.file}.mp4`,
+      durationSeconds: index % 7 === 6 ? undefined : clip.durationSeconds,
+    };
+  }),
+);

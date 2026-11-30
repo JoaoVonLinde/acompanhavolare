@@ -1,7 +1,7 @@
-import { GuardianGallery } from "@/features/guardians/components/guardian-pages";
+import { TherapyFeed } from "@/features/guardians/components/feed/therapy-feed";
 
 export const metadata = { title: "Galeria" };
 
 export default function Page() {
-  return <GuardianGallery />;
+  return <TherapyFeed page="gallery" />;
 }

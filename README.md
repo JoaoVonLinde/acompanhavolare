@@ -19,11 +19,11 @@ Os padrões para as próximas etapas estão no [guia do Design System](docs/desi
 
 No login, abra **Explorar demonstração** e selecione **Pais e responsáveis**. A conta de Juliana Almeida acompanha Helena Almeida (VOL-0001) e Laura Martins (VOL-0003), usando os mesmos cadastros da administração. O paciente selecionado é lembrado na aba do navegador.
 
-`/responsavel` é a página inicial. As rotas de sessões, relatórios, galeria, perfil e paciente oferecem listagens e detalhes demonstrativos para navegação.
+`/responsavel` apresenta o feed cronológico. O histórico em `/responsavel/sessoes`, a galeria em `/responsavel/galeria` e as coleções de fotos e vídeos usam a mesma fonte de dados. O feed permite alternar entre publicações, grade de miniaturas e álbuns por atendimento.
 
-O módulo contém oito sessões, seis relatórios, doze registros de fotografia e quatro registros de vídeo. As fotos e a imagem de abertura foram geradas com a ferramenta integrada de geração de imagens e estão em `public/images/therapy/`. Os prompts pediram uma clínica fictícia, luz natural, materiais de fisioterapia infantil e enquadramentos sem rostos. O painel de doze fotos cobre equilíbrio, coordenação, mobilidade e materiais da clínica. A imagem de abertura mostra uma criança em uma base de equilíbrio, com apoio da profissional.
+Juliana pode consultar 14 sessões, cinco relatórios e 285 registros de mídia (248 fotografias e 37 vídeos, incluindo dois sem arquivo). A sessão de 5 de novembro da Laura reúne 100 mídias. Os registros reutilizam 13 imagens geradas artificialmente e um enquadramento vertical derivado delas, em `public/images/therapy/`.
 
-Os vídeos usam miniaturas locais e apresentam o estado de arquivo indisponível. O player com controles nativos pode reproduzir um arquivo demonstrativo local quando seu caminho é informado no mock. Os relatórios apresentam observações profissionais fictícias e são identificados como material de demonstração.
+Os três clipes locais em `public/videos/therapy/` foram animados a partir das imagens fictícias e são silenciosos. O player usa controles nativos de vídeo e informa quando o arquivo demonstrativo está indisponível. Os relatórios apresentam observações profissionais fictícias.
 
 Os seletores em `src/features/guardians/lib/guardian-content.ts` consultam o vínculo do responsável e filtram os registros pelo paciente ativo, status de publicação e liberação. Também verificam o vínculo entre a mídia e a sessão publicada. Essas verificações simulam o fluxo da interface e não constituem segurança ou autorização real. Os dados são fictícios e disponíveis no código do protótipo.
 

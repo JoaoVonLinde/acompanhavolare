@@ -11,6 +11,7 @@ function report(
 ): TherapyReport {
   return {
     id: `relatorio-${session.id}`,
+    sessionId: session.id,
     patientId: session.patientId,
     professionalId: session.professionalId,
     createdAt: session.createdAt,
@@ -51,6 +52,7 @@ export const reports = [
       "Alternância entre brincadeiras sentadas e deslocamentos curtos.",
     ),
     id: "relatorio-helena-2026-11-13",
+    sessionId: undefined,
     createdAt: "2026-11-13",
     observations:
       "Helena participou dos deslocamentos com o apoio habitual e indicou quando queria fazer uma pausa.",

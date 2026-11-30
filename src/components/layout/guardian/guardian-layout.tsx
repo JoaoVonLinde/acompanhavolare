@@ -13,8 +13,8 @@ function PageTransition({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
       key={pathname}
-      initial={reduced ? false : { opacity: 0, y: 4 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={reduced ? false : { y: 4 }}
+      animate={{ y: 0 }}
       transition={{ duration: reduced ? 0 : 0.25 }}
     >
       {children}

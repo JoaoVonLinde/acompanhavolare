@@ -12,7 +12,7 @@ function mockPatient({
   status = "active",
   lastSessionDate,
   createdAt,
-  otherGuardianId,
+  otherGuardianIds = [],
 }: Pick<
   Patient,
   | "id"
@@ -25,7 +25,7 @@ function mockPatient({
 > & {
   number: number;
   status?: PatientStatus;
-  otherGuardianId?: string;
+  otherGuardianIds?: string[];
 }): Patient {
   return {
     id,
@@ -33,9 +33,7 @@ function mockPatient({
     fullName,
     birthDate,
     primaryGuardianId,
-    guardianIds: otherGuardianId
-      ? [primaryGuardianId, otherGuardianId]
-      : [primaryGuardianId],
+    guardianIds: [primaryGuardianId, ...otherGuardianIds],
     primaryProfessionalId,
     professionalIds: [primaryProfessionalId],
     status,
@@ -52,7 +50,7 @@ export const patientRecords = {
     fullName: "Helena Almeida",
     birthDate: "2020-04-12",
     primaryGuardianId: "juliana",
-    otherGuardianId: "apoio-1",
+    otherGuardianIds: ["apoio-1"],
     primaryProfessionalId: "mariana",
     lastSessionDate: patientDemoDate,
     createdAt: "2026-11-28",
@@ -63,7 +61,7 @@ export const patientRecords = {
     fullName: "Miguel Santos",
     birthDate: "2018-09-05",
     primaryGuardianId: "rafael",
-    otherGuardianId: "apoio-2",
+    otherGuardianIds: ["apoio-2"],
     primaryProfessionalId: "camila",
     lastSessionDate: "2026-11-27",
     createdAt: "2026-11-27",
@@ -74,7 +72,7 @@ export const patientRecords = {
     fullName: "Laura Martins",
     birthDate: "2021-02-18",
     primaryGuardianId: "patricia",
-    otherGuardianId: "apoio-3",
+    otherGuardianIds: ["apoio-3", "juliana"],
     primaryProfessionalId: "mariana",
     lastSessionDate: "2026-11-26",
     createdAt: "2026-11-25",
@@ -85,7 +83,7 @@ export const patientRecords = {
     fullName: "Pedro Oliveira",
     birthDate: "2019-07-21",
     primaryGuardianId: "fernanda",
-    otherGuardianId: "apoio-4",
+    otherGuardianIds: ["apoio-4"],
     primaryProfessionalId: "beatriz",
     lastSessionDate: "2026-11-25",
     createdAt: "2026-11-24",
@@ -96,7 +94,7 @@ export const patientRecords = {
     fullName: "Sofia Ribeiro",
     birthDate: "2022-03-10",
     primaryGuardianId: "andre",
-    otherGuardianId: "apoio-5",
+    otherGuardianIds: ["apoio-5"],
     primaryProfessionalId: "camila",
     status: "inactive",
     lastSessionDate: "2026-10-16",
@@ -118,7 +116,7 @@ export const patients: Patient[] = [
       fullName,
       birthDate: `${2026 - ((index * 7) % 18)}-${String((index % 11) + 1).padStart(2, "0")}-${day}`,
       primaryGuardianId: `familia-${index + 1}`,
-      otherGuardianId: index < 5 ? `apoio-${number}` : undefined,
+      otherGuardianIds: index < 5 ? [`apoio-${number}`] : [],
       primaryProfessionalId: professionalIds[index % professionalIds.length],
       status: inactive ? "inactive" : "active",
       lastSessionDate:

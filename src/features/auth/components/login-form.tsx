@@ -97,6 +97,10 @@ export function LoginForm() {
         startDemoSession(role);
         toast.success("Acesso demonstrativo iniciado", {
           description: `Perfil: ${account.label}.`,
+          className:
+            role === "responsavel"
+              ? "mb-[calc(4rem+env(safe-area-inset-bottom))] lg:mb-0"
+              : undefined,
         });
         router.push(account.path);
       }, 250);

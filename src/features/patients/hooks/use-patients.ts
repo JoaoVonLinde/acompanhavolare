@@ -9,7 +9,8 @@ import {
   type PatientFormValues,
 } from "../schemas/patient.schema";
 
-const storageKey = "volare:demo:patients:v1";
+const legacyStorageKey = "volare:demo:patients:v1";
+const storageKey = "volare:demo:patients:v2";
 const initialSnapshot = { patients: originalPatients, ready: false };
 let snapshot = initialSnapshot;
 const listeners = new Set<() => void>();
@@ -21,17 +22,25 @@ function publish(patients: Patient[]) {
 
 function readStoredPatients() {
   try {
-    const raw = window.localStorage.getItem(storageKey);
+    const current = window.localStorage.getItem(storageKey);
+    const raw = current ?? window.localStorage.getItem(legacyStorageKey);
     const parsed =
       raw === null ? null : storedPatientsSchema.safeParse(JSON.parse(raw));
-    return parsed?.success ? parsed.data : originalPatients;
+    if (!parsed?.success) return originalPatients;
+    return current === null
+      ? parsed.data.map((patient) =>
+          patient.id === "laura" && !patient.guardianIds.includes("juliana")
+            ? { ...patient, guardianIds: [...patient.guardianIds, "juliana"] }
+            : patient,
+        )
+      : parsed.data;
   } catch {
     return originalPatients;
   }
 }
 
 function handleStorage(event: StorageEvent) {
-  if (event.key === storageKey || event.key === null)
+  if ([storageKey, legacyStorageKey, null].includes(event.key))
     publish(readStoredPatients());
 }
 
@@ -94,6 +103,7 @@ function setPatientStatus(id: string, status: PatientStatus) {
 
 function restorePatients() {
   try {
+    window.localStorage.removeItem(legacyStorageKey);
     window.localStorage.removeItem(storageKey);
   } catch {
     // Restore the current session even if browser storage is unavailable.

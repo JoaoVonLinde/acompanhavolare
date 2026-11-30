@@ -25,6 +25,8 @@ export const demoAccounts = {
 
 export const demoPassword = "Volare2026";
 
+export const demoGuardianId = "juliana";
+
 export const demoAdministrator = {
   name: "Ana Martins",
   firstName: "Ana",

@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { CircleHelp, Menu, PanelLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -57,7 +58,9 @@ export function AdminHeader() {
           aria-hidden
           className="hidden h-5 w-px shrink-0 bg-border/85 sm:block"
         />
-        <AdminBreadcrumb />
+        <Suspense>
+          <AdminBreadcrumb />
+        </Suspense>
       </div>
 
       <div className="flex shrink-0 items-center gap-0.5 sm:gap-2.5">

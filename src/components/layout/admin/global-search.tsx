@@ -26,20 +26,13 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { guardians } from "@/mocks/guardians";
-import { patients } from "@/mocks/patients";
+import { usePatients } from "@/features/patients/hooks/use-patients";
+import { patientPath } from "@/features/patients/lib/patient-utils";
 import { professionals } from "@/mocks/professionals";
 import { adminModules, adminOverview } from "./admin-navigation";
 import { normalizeSearch } from "./search-text";
 
-const groups = [
-  {
-    label: "Pacientes",
-    items: patients.map(({ name }) => ({
-      label: name,
-      path: adminModules.pacientes.path,
-      Icon: UsersRound,
-    })),
-  },
+const staticGroups = [
   {
     label: "Fisioterapeutas",
     items: Object.values(professionals).map(({ name }) => ({
@@ -64,6 +57,22 @@ const groups = [
 
 export function GlobalSearch() {
   const router = useRouter();
+  const { patients } = usePatients();
+  const groups = [
+    {
+      label: "Pacientes",
+      items: patients.map(({ id, fullName, code }) => ({
+        label: fullName,
+        detail: code,
+        path: patientPath(id),
+        Icon: UsersRound,
+      })),
+    },
+    ...staticGroups.map(({ label, items }) => ({
+      label,
+      items: items.map((item) => ({ ...item, detail: undefined })),
+    })),
+  ];
   const [open, setOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -141,10 +150,10 @@ export function GlobalSearch() {
             <CommandEmpty>Nenhum resultado encontrado.</CommandEmpty>
             {groups.map((group) => (
               <CommandGroup key={group.label} heading={group.label}>
-                {group.items.map(({ path, label, Icon }) => (
+                {group.items.map(({ path, label, Icon, detail }) => (
                   <CommandItem
-                    key={label}
-                    value={label}
+                    key={`${path}:${label}:${detail ?? ""}`}
+                    value={detail ? `${label} ${detail}` : label}
                     className="min-h-9"
                     onSelect={() => {
                       setOpen(false);
@@ -157,6 +166,11 @@ export function GlobalSearch() {
                       className="text-sage-deep"
                     />{" "}
                     {label}
+                    {detail && (
+                      <span className="ml-auto text-xs text-muted-foreground">
+                        {detail}
+                      </span>
+                    )}
                   </CommandItem>
                 ))}
               </CommandGroup>

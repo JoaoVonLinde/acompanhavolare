@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
@@ -29,9 +30,7 @@ import { adminNavigation } from "./admin-navigation";
 import { UserMenu } from "./user-menu";
 
 export function AdminSidebar() {
-  const pathname = usePathname();
   const { isMobile, setOpenMobile } = useSidebar();
-  const reducedMotion = useReducedMotion();
 
   return (
     <Sidebar
@@ -82,68 +81,9 @@ export function AdminSidebar() {
       </SidebarHeader>
 
       <SidebarContent className="gap-3 px-3 pt-4 pb-3">
-        <nav
-          aria-label="Navegação administrativa"
-          className="flex flex-col gap-4"
-        >
-          <LayoutGroup>
-            {adminNavigation.map((group) => (
-              <SidebarGroup key={group.label} className="p-0">
-                <SidebarGroupLabel className="mb-1 h-6 px-2.5 text-[0.6875rem] font-bold tracking-[0.12em] text-white/70 uppercase group-data-[collapsible=icon]:sr-only">
-                  {group.label}
-                </SidebarGroupLabel>
-                <SidebarMenu className="gap-1">
-                  {group.items.map(({ path, label, Icon }) => {
-                    const active =
-                      path === "/admin"
-                        ? pathname === path
-                        : pathname === path || pathname.startsWith(path + "/");
-                    return (
-                      <SidebarMenuItem key={path}>
-                        <SidebarMenuButton
-                          render={
-                            <Link
-                              href={path}
-                              aria-current={active ? "page" : undefined}
-                              aria-label={label}
-                              onClick={() => setOpenMobile(false)}
-                            />
-                          }
-                          isActive={active}
-                          tooltip={label}
-                          className={cn(
-                            "relative h-10 gap-2.5 rounded-lg px-2.5 text-[0.8125rem] font-medium text-white/90 duration-(--time-hover) group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0! [&_svg]:size-[17px]",
-                            active &&
-                              "data-active:bg-white/12 data-active:text-white",
-                          )}
-                        >
-                          {active && (
-                            <motion.span
-                              aria-hidden
-                              layoutId={
-                                reducedMotion ? undefined : "admin-active-route"
-                              }
-                              transition={{ duration: 0.2 }}
-                              className="absolute inset-y-2.5 left-0 w-0.5 rounded-full bg-sage"
-                            />
-                          )}
-                          <Icon
-                            aria-hidden
-                            strokeWidth={1.75}
-                            className={active ? "text-sage" : "text-white/75"}
-                          />
-                          <span className="group-data-[collapsible=icon]:sr-only">
-                            {label}
-                          </span>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    );
-                  })}
-                </SidebarMenu>
-              </SidebarGroup>
-            ))}
-          </LayoutGroup>
-        </nav>
+        <Suspense>
+          <AdminSidebarNavigation />
+        </Suspense>
       </SidebarContent>
 
       <SidebarFooter className="shrink-0 gap-2 px-3 pt-0 pb-3">
@@ -159,5 +99,73 @@ export function AdminSidebar() {
         <UserMenu placement="sidebar" />
       </SidebarFooter>
     </Sidebar>
+  );
+}
+
+function AdminSidebarNavigation() {
+  const pathname = usePathname();
+  const { setOpenMobile } = useSidebar();
+  const reducedMotion = useReducedMotion();
+
+  return (
+    <nav aria-label="Navegação administrativa" className="flex flex-col gap-4">
+      <LayoutGroup>
+        {adminNavigation.map((group) => (
+          <SidebarGroup key={group.label} className="p-0">
+            <SidebarGroupLabel className="mb-1 h-6 px-2.5 text-[0.6875rem] font-bold tracking-[0.12em] text-white/70 uppercase group-data-[collapsible=icon]:sr-only">
+              {group.label}
+            </SidebarGroupLabel>
+            <SidebarMenu className="gap-1">
+              {group.items.map(({ path, label, Icon }) => {
+                const active =
+                  path === "/admin"
+                    ? pathname === path
+                    : pathname === path || pathname.startsWith(path + "/");
+                return (
+                  <SidebarMenuItem key={path}>
+                    <SidebarMenuButton
+                      render={
+                        <Link
+                          href={path}
+                          aria-current={active ? "page" : undefined}
+                          aria-label={label}
+                          onClick={() => setOpenMobile(false)}
+                        />
+                      }
+                      isActive={active}
+                      tooltip={label}
+                      className={cn(
+                        "relative h-10 gap-2.5 rounded-lg px-2.5 text-[0.8125rem] font-medium text-white/90 duration-(--time-hover) group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0! [&_svg]:size-[17px]",
+                        active &&
+                          "data-active:bg-white/12 data-active:text-white",
+                      )}
+                    >
+                      {active && (
+                        <motion.span
+                          aria-hidden
+                          layoutId={
+                            reducedMotion ? undefined : "admin-active-route"
+                          }
+                          transition={{ duration: 0.2 }}
+                          className="absolute inset-y-2.5 left-0 w-0.5 rounded-full bg-sage"
+                        />
+                      )}
+                      <Icon
+                        aria-hidden
+                        strokeWidth={1.75}
+                        className={active ? "text-sage" : "text-white/75"}
+                      />
+                      <span className="group-data-[collapsible=icon]:sr-only">
+                        {label}
+                      </span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroup>
+        ))}
+      </LayoutGroup>
+    </nav>
   );
 }

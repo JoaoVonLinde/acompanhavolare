@@ -15,6 +15,9 @@ import { adminOverview, getAdminModule } from "./admin-navigation";
 export function AdminBreadcrumb() {
   const pathname = usePathname();
   const currentPage = getAdminModule(pathname) ?? adminOverview;
+  const isPatientProfile =
+    currentPage.path === "/admin/pacientes" &&
+    pathname.startsWith(currentPage.path + "/");
 
   return (
     <Breadcrumb aria-label="Localização na administração" className="min-w-0">
@@ -30,10 +33,24 @@ export function AdminBreadcrumb() {
         </BreadcrumbItem>
         <BreadcrumbSeparator className="hidden sm:block" />
         <BreadcrumbItem className="min-w-0">
-          <BreadcrumbPage className="truncate font-semibold">
-            {currentPage.label}
-          </BreadcrumbPage>
+          {isPatientProfile ? (
+            <BreadcrumbLink render={<Link href={currentPage.path} />}>
+              {currentPage.label}
+            </BreadcrumbLink>
+          ) : (
+            <BreadcrumbPage className="truncate font-semibold">
+              {currentPage.label}
+            </BreadcrumbPage>
+          )}
         </BreadcrumbItem>
+        {isPatientProfile && (
+          <>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Perfil do paciente</BreadcrumbPage>
+            </BreadcrumbItem>
+          </>
+        )}
       </BreadcrumbList>
     </Breadcrumb>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePatients } from "@/features/patients/hooks/use-patients";
 import {
   dashboardPeriods,
   getDashboardData,
@@ -13,7 +14,8 @@ import { SessionsChart } from "./sessions-chart";
 
 export function DashboardOverview() {
   const [period, setPeriod] = useState<DashboardPeriod>("month");
-  const { metrics, publication, chart } = getDashboardData(period);
+  const { patients } = usePatients();
+  const { metrics, publication, chart } = getDashboardData(period, patients);
 
   return (
     <div className="space-y-5">

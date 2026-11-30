@@ -71,7 +71,7 @@ export function DashboardHeader({
             </SelectContent>
           </Select>
           <Link
-            href={adminModules.pacientes.path}
+            href={`${adminModules.pacientes.path}?acao=novo`}
             className={buttonVariants({
               className:
                 "px-2.5 text-[0.8125rem] compact:px-3 sm:px-4 sm:text-sm",

@@ -1,3 +1,6 @@
+import type { Patient } from "@/types/patient";
+import { professionals } from "./professionals";
+
 import type {
   DashboardMetrics,
   PublicationStatus,
@@ -78,13 +81,10 @@ const novemberWeeks: TherapySessionSummary[] = [
   { label: "29 a 30 de novembro", shortLabel: "29–30", sessions: 11 },
 ];
 
-const currentTotals = {
-  activePatients: 48,
-  activeProfessionals: 8,
-  linkedGuardians: 62,
-};
-
-export function getDashboardData(period: DashboardPeriod): {
+export function getDashboardData(
+  period: DashboardPeriod,
+  patients: Patient[],
+): {
   metrics: DashboardMetrics;
   publication: PublicationStatus;
   chart: TherapySessionSummary[];
@@ -100,7 +100,15 @@ export function getDashboardData(period: DashboardPeriod): {
   );
 
   return {
-    metrics: { ...currentTotals, registeredSessions },
+    metrics: {
+      activePatients: patients.filter(({ status }) => status === "active")
+        .length,
+      activeProfessionals: Object.keys(professionals).length,
+      linkedGuardians: new Set(
+        patients.flatMap(({ guardianIds }) => guardianIds),
+      ).size,
+      registeredSessions,
+    },
     publication: {
       published,
       pending: registeredSessions - published,

@@ -10,7 +10,7 @@ import { adminModules } from "@/components/layout/admin/admin-navigation";
 const actions = [
   {
     title: "Cadastrar paciente",
-    path: adminModules.pacientes.path,
+    path: `${adminModules.pacientes.path}?acao=novo`,
     Icon: UserRoundPlus,
   },
   {

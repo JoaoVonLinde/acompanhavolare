@@ -1,19 +1,5 @@
 export type Professional = { id: string; name: string };
 export type Guardian = { id: string; name: string };
-export type PatientStatus = "Ativo" | "Inativo";
-
-export type Patient = {
-  id: string;
-  name: string;
-  initials: string;
-  age: number;
-  guardianId: Guardian["id"];
-  professionalId: Professional["id"];
-  lastSession: string;
-  status: PatientStatus;
-  avatarTone: "sage" | "navy" | "sand" | "rose" | "amber";
-};
-
 export type DashboardMetrics = {
   activePatients: number;
   activeProfessionals: number;

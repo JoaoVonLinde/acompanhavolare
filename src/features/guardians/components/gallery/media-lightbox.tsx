@@ -13,11 +13,8 @@ import type {
   TherapyVideo,
 } from "@/types/guardian";
 import { longDate } from "../../lib/guardian-content";
-import {
-  InlineVideoPlayer,
-  MediaPreview,
-  pauseTherapyVideo,
-} from "./media-items";
+import { InlineVideoPlayer, pauseTherapyVideo } from "./media-items";
+import { MediaPreview } from "../media-preview";
 import "yet-another-react-lightbox/styles.css";
 
 declare module "yet-another-react-lightbox" {

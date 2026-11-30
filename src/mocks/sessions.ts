@@ -11,7 +11,12 @@ function record(
   options: Partial<
     Pick<
       TherapySession,
-      "publicationStatus" | "guardianVisible" | "summary" | "professionalId"
+      | "publicationStatus"
+      | "guardianVisible"
+      | "summary"
+      | "professionalId"
+      | "activities"
+      | "evolutionNotes"
     >
   > = {},
 ): TherapySession {
@@ -42,6 +47,12 @@ export const sessionRecords = {
     {
       summary:
         "Circuito com apoios baixos e atividades de alcance para praticar o equilíbrio e a coordenação motora.",
+      activities: [
+        "Percurso com apoios baixos e prática de equilíbrio na base verde.",
+        "Atividade de alcance com os blocos escolhidos por Helena.",
+      ],
+      evolutionNotes:
+        "Helena demonstrou mais confiança no circuito e escolheu repetir o exercício na base de equilíbrio.",
     },
   ),
   helena24: record(

@@ -7,12 +7,8 @@ import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import type { TherapyMedia } from "@/types/guardian";
-import {
-  InlineVideoPlayer,
-  MediaPreview,
-  MediaThumbnail,
-  mediaControl,
-} from "./media-items";
+import { InlineVideoPlayer, mediaControl } from "./media-items";
+import { MediaPreview } from "../media-preview";
 
 export type OpenMedia = (index: number) => void;
 
@@ -29,11 +25,9 @@ export function MediaCarousel({
   const [viewport, api] = useEmblaCarousel({
     duration: 24,
     watchFocus: false,
+    // Keep native video controls independent while allowing Embla to reset its click guard on button taps.
     watchDrag: (_, event) =>
-      !(
-        event.target instanceof Element &&
-        event.target.closest("[data-media-interactive]")
-      ),
+      !(event.target instanceof Element && event.target.closest("video")),
   });
 
   useEffect(() => {
@@ -233,38 +227,6 @@ export function MediaCarousel({
             </div>
           ))}
       </div>
-    </div>
-  );
-}
-
-export function MediaMosaic({
-  media,
-  open,
-}: {
-  media: TherapyMedia[];
-  open: OpenMedia;
-}) {
-  const count = media.length;
-  return (
-    <div
-      className={cn(
-        "grid w-full auto-rows-fr gap-1 overflow-hidden bg-sand",
-        count === 1 ? "aspect-[3/2]" : "grid-cols-2",
-        count > 2 && "aspect-[1.4] max-h-105",
-      )}
-    >
-      {media.slice(0, 4).map((item, index) => (
-        <MediaThumbnail
-          key={item.id}
-          media={item}
-          open={() => open(index)}
-          extra={index === 3 ? count - 4 : 0}
-          className={cn(
-            count === 2 && "aspect-square",
-            count === 3 && index === 0 && "row-span-2",
-          )}
-        />
-      ))}
     </div>
   );
 }

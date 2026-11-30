@@ -8,9 +8,11 @@ import { guardianPath, initials } from "../lib/guardian-content";
 export function PatientSummary({
   patient,
   link = true,
+  selector,
 }: {
   patient: Patient;
   link?: boolean;
+  selector?: React.ReactNode;
 }) {
   const professional = professionals[patient.primaryProfessionalId];
 
@@ -52,14 +54,22 @@ export function PatientSummary({
           </span>
         </span>
       </div>
-      {link && (
-        <Link
-          href={`${guardianPath}/paciente/${patient.id}`}
-          className="mt-2 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-white px-3.5 text-xs font-bold text-navy transition-colors hover:bg-sage-soft active:translate-y-px sm:mt-4 sm:text-sm"
-        >
-          Ver perfil do paciente{" "}
-          <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.75} />
-        </Link>
+      {(link || selector) && (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {link && (
+            <Link
+              href={`${guardianPath}/paciente/${patient.id}`}
+              aria-label="Ver perfil do paciente"
+              className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-white px-3.5 text-xs font-bold text-navy transition-colors hover:bg-sage-soft active:translate-y-px sm:text-sm"
+            >
+              <span>
+                Ver perfil<span className="hidden sm:inline"> do paciente</span>
+              </span>{" "}
+              <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.75} />
+            </Link>
+          )}
+          {selector}
+        </div>
       )}
     </div>
   );

@@ -1,7 +1,7 @@
-import { TherapyFeed } from "@/features/guardians/components/feed/therapy-feed";
+import { GuardianHome } from "@/features/guardians/components/home/guardian-home";
 
 export const metadata = { title: "Responsável" };
 
 export default function Page() {
-  return <TherapyFeed page="home" />;
+  return <GuardianHome />;
 }

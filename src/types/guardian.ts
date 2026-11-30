@@ -14,6 +14,9 @@ export interface TherapySession extends GuardianPublication {
   date: string;
   title: string;
   summary?: string;
+  activities?: string[];
+  durationMinutes?: number;
+  evolutionNotes?: string;
   observation: string;
   evolution: Evolution;
 }
@@ -53,11 +56,8 @@ export interface TherapyVideo extends MediaRecord {
 
 export type TherapyMedia = TherapyPhoto | TherapyVideo;
 
-export type TherapyPublication =
-  | {
-      kind: "session";
-      session: TherapySession;
-      media: TherapyMedia[];
-      reports: TherapyReport[];
-    }
-  | { kind: "report"; report: TherapyReport };
+export interface PublishedSession {
+  session: TherapySession;
+  media: TherapyMedia[];
+  reports: TherapyReport[];
+}

@@ -19,7 +19,7 @@ Os padrões para as próximas etapas estão no [guia do Design System](docs/desi
 
 No login, abra **Explorar demonstração** e selecione **Pais e responsáveis**. A conta de Juliana Almeida acompanha Helena Almeida (VOL-0001) e Laura Martins (VOL-0003), usando os mesmos cadastros da administração. O paciente selecionado é lembrado na aba do navegador.
 
-`/responsavel` apresenta o feed cronológico. O histórico em `/responsavel/sessoes`, a galeria em `/responsavel/galeria` e as coleções de fotos e vídeos usam a mesma fonte de dados. O feed permite alternar entre publicações, grade de miniaturas e álbuns por atendimento.
+`/responsavel` reúne o resumo do acompanhamento, o último atendimento e as atualizações. `/responsavel/sessoes` apresenta o histórico cronológico por mês. Cada detalhe de sessão mostra até três miniaturas e abre a coleção completa em `/responsavel/galeria?sessionId=<id>`. Na Galeria, o conteúdo pode ser consultado em feed, mosaico ou álbuns. As três páginas usam os mesmos registros publicados do paciente selecionado.
 
 Juliana pode consultar 14 sessões, cinco relatórios e 285 registros de mídia (248 fotografias e 37 vídeos, incluindo dois sem arquivo). A sessão de 5 de novembro da Laura reúne 100 mídias. Os registros reutilizam 13 imagens geradas artificialmente e um enquadramento vertical derivado delas, em `public/images/therapy/`.
 

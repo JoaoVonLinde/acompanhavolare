@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { TherapySessionPage } from "@/features/guardians/components/feed/therapy-feed";
+import { SessionDetails } from "@/features/guardians/components/sessions/session-details";
 
 export const metadata = { title: "Sessão terapêutica" };
 
@@ -15,7 +15,7 @@ export default function Page({
       }
     >
       {params.then(({ id }) => (
-        <TherapySessionPage id={id} />
+        <SessionDetails id={id} />
       ))}
     </Suspense>
   );

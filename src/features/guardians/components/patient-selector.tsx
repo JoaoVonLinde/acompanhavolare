@@ -8,9 +8,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 import { useGuardian } from "../hooks/use-guardian";
 
-export function PatientSelector() {
+export function PatientSelector({
+  onSelect,
+  onDark,
+}: { onSelect?: () => void; onDark?: boolean } = {}) {
   const { patients, patient, selectPatient } = useGuardian();
   if (!patient) return null;
 
@@ -22,12 +26,19 @@ export function PatientSelector() {
       }))}
       value={patient.id}
       onValueChange={(id) => {
-        if (id) selectPatient(id);
+        if (id && id !== patient.id) {
+          onSelect?.();
+          selectPatient(id);
+        }
       }}
     >
       <SelectTrigger
         aria-label="Paciente em acompanhamento"
-        className="max-w-full gap-2 rounded-full border-sand px-3.5 font-semibold text-navy"
+        className={cn(
+          "max-w-full gap-2 rounded-full border-sand px-3.5 font-semibold text-navy",
+          onDark &&
+            "border-white/35 bg-white/10 text-white hover:not-disabled:border-sage [&_svg]:text-sage",
+        )}
       >
         <UsersRound
           aria-hidden

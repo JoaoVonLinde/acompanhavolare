@@ -1,7 +1,7 @@
-import { TherapyFeed } from "@/features/guardians/components/feed/therapy-feed";
+import { SessionHistory } from "@/features/guardians/components/sessions/session-history";
 
 export const metadata = { title: "Sessões" };
 
 export default function Page() {
-  return <TherapyFeed page="sessions" />;
+  return <SessionHistory />;
 }
